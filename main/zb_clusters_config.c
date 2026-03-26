@@ -62,8 +62,8 @@ esp_zb_attribute_list_t *zb_create_level_control_cluster(void) {
     esp_zb_attribute_list_t *cl = esp_zb_zcl_attr_list_create(ESP_ZB_ZCL_CLUSTER_ID_LEVEL_CONTROL);
 
     static uint8_t level = ZCCTLM_DEFAULT_BRIGHTNESS;
-    static uint16_t off_transition_time = ZCCTLM_DEFAULT_TRANSITION_TIME_MS;
-    static uint16_t on_transition_time = ZCCTLM_DEFAULT_TRANSITION_TIME_MS;
+    static uint16_t off_transition_time = ZCCTLM_DEFAULT_OFF_TRANSITION_TIME_MS;
+    static uint16_t on_transition_time = ZCCTLM_DEFAULT_ON_TRANSITION_TIME_MS;
 
     esp_zb_level_cluster_add_attr(cl, ESP_ZB_ZCL_ATTR_LEVEL_CONTROL_CURRENT_LEVEL_ID, &level);
     esp_zb_level_cluster_add_attr(cl, ESP_ZB_ZCL_ATTR_LEVEL_CONTROL_OFF_TRANSITION_TIME_ID, &off_transition_time);

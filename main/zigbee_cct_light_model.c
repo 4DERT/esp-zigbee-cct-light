@@ -167,8 +167,8 @@ void zcctlm_init() {
     // Load persistent attributes
     zcctl_startup_behavior_e startup_behavior =
         (zcctl_startup_behavior_e)zcctlm_load_from_nvs(ZCCTLM_NVS_KEY_STARTUP_ON_OFF, (uint16_t)ZCCTLM_DEFAULT_STARTUP_BEHAVIOUR);
-    uint16_t on_transition_time = zcctlm_load_from_nvs(ZCCTLM_NVS_KEY_ON_TRANSITION_TIME, ZCCTLM_DEFAULT_TRANSITION_TIME_MS);
-    uint16_t off_transition_time = zcctlm_load_from_nvs(ZCCTLM_NVS_KEY_OFF_TRANSITION_TIME, ZCCTLM_DEFAULT_TRANSITION_TIME_MS);
+    uint16_t on_transition_time = zcctlm_load_from_nvs(ZCCTLM_NVS_KEY_ON_TRANSITION_TIME, ZCCTLM_DEFAULT_ON_TRANSITION_TIME_MS);
+    uint16_t off_transition_time = zcctlm_load_from_nvs(ZCCTLM_NVS_KEY_OFF_TRANSITION_TIME, ZCCTLM_DEFAULT_OFF_TRANSITION_TIME_MS);
 
     // Decide how to initialize ON/OFF, brightness, temperature based on startup_behavior
     switch (startup_behavior) {
@@ -319,8 +319,8 @@ void zcctlm_clear_nvs() {
     zcctlm_save_to_nvs(ZCCTLM_NVS_KEY_BRIGHTNESS, ZCCTLM_MIN_BRIGHTNESS);
     zcctlm_save_to_nvs(ZCCTLM_NVS_KEY_MIREDS, ZCCTLM_DEFAULT_TEMP);
     zcctlm_save_to_nvs(ZCCTLM_NVS_KEY_STARTUP_ON_OFF, ZCCTLM_DEFAULT_STARTUP_BEHAVIOUR);
-    zcctlm_save_to_nvs(ZCCTLM_NVS_KEY_ON_TRANSITION_TIME, ZCCTLM_DEFAULT_TRANSITION_TIME_MS);
-    zcctlm_save_to_nvs(ZCCTLM_NVS_KEY_OFF_TRANSITION_TIME, ZCCTLM_DEFAULT_TRANSITION_TIME_MS);
+    zcctlm_save_to_nvs(ZCCTLM_NVS_KEY_ON_TRANSITION_TIME, ZCCTLM_DEFAULT_ON_TRANSITION_TIME_MS);
+    zcctlm_save_to_nvs(ZCCTLM_NVS_KEY_OFF_TRANSITION_TIME, ZCCTLM_DEFAULT_OFF_TRANSITION_TIME_MS);
 }
 
 void zcctlm_report_current_state() {
