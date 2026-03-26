@@ -61,10 +61,19 @@ void esp_zb_app_signal_handler(esp_zb_app_signal_t *signal_struct) {
         }
         break;
     case ESP_ZB_ZDO_SIGNAL_LEAVE: // End Device + Router
-        ESP_LOGI(TAG, "Factory resetting Zigbee stack, device will reboot!");
-        zcctlm_clear_nvs();
-        esp_zb_factory_reset();
+    {
+        esp_zb_zdo_signal_leave_params_t *leave_params = (esp_zb_zdo_signal_leave_params_t *)esp_zb_app_signal_get_params(p_sg_p);
+        if (leave_params && leave_params->leave_type == ESP_ZB_NWK_LEAVE_TYPE_REJOIN) {
+            ESP_LOGI(TAG, "Network requested Leave with Rejoin. Preserving NVS and rejoining...");
+            // Stack should typically handle the rejoin.
+            // esp_zb_bdb_start_top_level_commissioning(ESP_ZB_BDB_MODE_NETWORK_STEERING);
+        } else {
+            ESP_LOGI(TAG, "Factory resetting Zigbee stack, device will reboot!");
+            zcctlm_clear_nvs();
+            esp_zb_factory_reset();
+        }
         break;
+    }
 #if USE_DEEP_SLEEP
     case ESP_ZB_COMMON_SIGNAL_CAN_SLEEP:
         ESP_LOGV(TAG, "Zigbee can sleep");
