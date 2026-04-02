@@ -17,7 +17,7 @@
 #define LC_DUTY_RESOLUTION LEDC_TIMER_11_BIT
 
 #define LC_OFF_DUTY 0
-#define LC_MIN_DUTY 150
+#define LC_MIN_DUTY 25
 #define LC_MAX_DUTY (1 << LC_DUTY_RESOLUTION)
 
 // Frequency in Hz
