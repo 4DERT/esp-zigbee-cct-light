@@ -3,8 +3,8 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define ZCCTLM_MIN_TEMP 167
-#define ZCCTLM_MAX_TEMP 370
+#define ZCCTLM_MIN_TEMP 250 // 4000K (coolest)
+#define ZCCTLM_MAX_TEMP 435 // 2300K (warmest)
 #define ZCCTLM_DEFAULT_ONOFF 0
 #define ZCCTLM_DEFAULT_BRIGHTNESS 51
 #define ZCCTLM_MIN_BRIGHTNESS 0

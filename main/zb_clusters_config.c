@@ -5,11 +5,11 @@
 esp_zb_attribute_list_t *zb_create_basic_cluster(void) {
     esp_zb_basic_cluster_cfg_t cfg = {
         .zcl_version = ESP_ZB_ZCL_BASIC_ZCL_VERSION_DEFAULT_VALUE,
-        .power_source = 0x03,
+        .power_source = 0x04, // DC source (12 - 24V DC)
     };
-    static uint32_t ApplicationVersion = 0x0001;
-    static uint32_t StackVersion = 0x0002;
-    static uint32_t HWVersion = 0x0002;
+    static uint8_t ApplicationVersion = 0x01;
+    static uint8_t StackVersion = 0x02;
+    static uint8_t HWVersion = 0x02;
     static uint8_t ManufacturerName[] = {5, '4', 'D', 'E', 'R', 'T'};
     static uint8_t ModelIdentifier[] = {4, 'L', 'a', 'm', 'p'};
     static uint8_t DateCode[] = {8, '2', '0', '2', '5', '0', '7', '2', '7'};
@@ -33,7 +33,7 @@ esp_zb_attribute_list_t *zb_create_onoff_cluster(void) {
     esp_zb_on_off_cluster_cfg_t cfg = {.on_off = ZCCTLM_DEFAULT_ONOFF};
     esp_zb_attribute_list_t *cl = esp_zb_on_off_cluster_create(&cfg);
 
-    static uint16_t startup_on_off = ZCCTLM_DEFAULT_STARTUP_BEHAVIOUR;
+    static uint8_t startup_on_off = ZCCTLM_DEFAULT_STARTUP_BEHAVIOUR;
     esp_zb_on_off_cluster_add_attr(cl, ESP_ZB_ZCL_ATTR_ON_OFF_START_UP_ON_OFF, &startup_on_off);
     return cl;
 }

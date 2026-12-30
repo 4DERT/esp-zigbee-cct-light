@@ -12,7 +12,7 @@ void zbattr_send_attribute_report(uint16_t cluster_id, uint16_t attr_id, void *v
         return;
     }
 
-    // Save attribute localy
+    // Save attribute locally
     esp_zb_zcl_status_t status =
         esp_zb_zcl_set_attribute_val(HA_ESP_LIGHT_ENDPOINT, cluster_id, ESP_ZB_ZCL_CLUSTER_SERVER_ROLE, attr_id, value, false);
 
@@ -21,14 +21,12 @@ void zbattr_send_attribute_report(uint16_t cluster_id, uint16_t attr_id, void *v
         return;
     }
 
-    // Prepare to send
+    // Send report to all entries in the binding table (includes HA coordinator + any extra bound device)
     esp_zb_zcl_report_attr_cmd_t report_cmd = {
-        .zcl_basic_cmd =
-            {
-                .dst_endpoint = 1,
-                .src_endpoint = HA_ESP_LIGHT_ENDPOINT,
-            },
-        .address_mode = ESP_ZB_APS_ADDR_MODE_16_GROUP_ENDP_NOT_PRESENT,
+        .zcl_basic_cmd = {
+            .src_endpoint = HA_ESP_LIGHT_ENDPOINT,
+        },
+        .address_mode = ESP_ZB_APS_ADDR_MODE_DST_ADDR_ENDP_NOT_PRESENT,
         .clusterID = cluster_id,
         .manuf_specific = 0,
         .direction = ESP_ZB_ZCL_CMD_DIRECTION_TO_CLI,
@@ -37,7 +35,6 @@ void zbattr_send_attribute_report(uint16_t cluster_id, uint16_t attr_id, void *v
         .attributeID = attr_id,
     };
 
-    // send report
     esp_err_t err = esp_zb_zcl_report_attr_cmd_req(&report_cmd);
     if (err != ESP_OK) {
         ESP_LOGW(TAG, "Failed to send report for attribute 0x%04X in cluster 0x%04X", attr_id, cluster_id);
